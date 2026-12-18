@@ -1,44 +1,45 @@
 # kindle-time
 
-Use the clock on your Kindle.
+用你的 Kindle 当一台时钟。
+
+[English](README.en.md)
 
 ![image](https://user-images.githubusercontent.com/11046969/212535636-9501936f-584c-4ce9-9a9a-ea7d0ac4e1c4.png)
 
+访问 [https://xingws.github.io/kindle-time/](https://xingws.github.io/kindle-time/)。
 
+本项目 fork 自 [lecepin/kindle-time](https://github.com/lecepin/kindle-time)，原版演示见 [https://lecepin.github.io/kindle-time/](https://lecepin.github.io/kindle-time/)。
 
-Can visit [https://xingws.github.io/kindle-time/](https://xingws.github.io/kindle-time/).
+### URL 参数
 
-This repo is a fork of [lecepin/kindle-time](https://github.com/lecepin/kindle-time); the original demo is available at [https://lecepin.github.io/kindle-time/](https://lecepin.github.io/kindle-time/).
-
-### URL parameters
-
-| Parameter | Description | Default |
+| 参数 | 说明 | 默认值 |
 | --- | --- | --- |
-| `fs` | Clock font size in rem. The date line uses `fs / 2.5` and the lunar date line uses `fs / 4`. | `7` |
-| `r` | Rotate the screen display, in degrees (e.g. `90` rotates it 90 degrees). | `0` |
-| `l` | Language of the weekday: `zh` for `星期X`, `en` for `SUN`...`SAT`. | `zh` |
-| `s` | Show seconds (`1` or `true`), rendered smaller after the minutes. | `0` |
+| `fs` | 时钟字号（rem）。日期行为 `fs / 2.5`，农历行为 `fs / 4`。 | `7` |
+| `r` | 屏幕旋转角度，例如 `90` 表示旋转 90 度显示。 | `0` |
+| `l` | 星期语言：`zh` 显示 `星期X`，`en` 显示 `SUN` 至 `SAT`。 | `zh` |
+| `s` | 显示秒（`1` 或 `true`），以较小字号跟在分钟后面。 | `0` |
 
-Defaults live in the `DEFAULTS` object at the top of `index.js`, so changing the default display only requires editing that one place. Parameters can be set individually or together, and each one overrides its default.
+多个参数用 `&` 连接，顺序无关，例如：`https://xingws.github.io/kindle-time/?fs=10&r=90&s=1`。
 
-For example: `https://xingws.github.io/kindle-time/?fs=10&r=90`:
+默认值集中在 `index.js` 顶部的 `DEFAULTS` 对象里，想改默认显示效果只需要改这一处。
+
+例如 `https://xingws.github.io/kindle-time/?fs=10&r=90`：
 
 ![image](https://user-images.githubusercontent.com/11046969/212535887-d9fa8ec4-6795-455f-ae18-5f104dadf47c.png)
 
-Seconds are hidden by default because they force the e-ink screen to refresh every second, which looks flickery and drains the battery. Enable them only when needed, e.g. `https://xingws.github.io/kindle-time/?s=1`.
+秒默认关闭，因为开启后墨水屏需要每秒刷新一次，画面会闪且更耗电。需要时再加上 `?s=1`，例如 `https://xingws.github.io/kindle-time/?s=1`。
 
+### 屏幕常亮
 
-### Screen always on
+不要关闭屏幕休眠设置。
 
-Do not turn off the screen settings.
+在系统搜索框输入 `~ds`。
 
-In the system search box, enter `~ds`.
+### 部署
 
-### Deploy
+本项目是纯静态页面，直接由 `main` 分支发布：
 
-The site is pure static HTML/JS, published directly from the `main` branch:
+1. 打开 `Settings` → `Pages`。
+2. `Source` 选择 `Deploy from a branch`，分支选 `main`，目录选 `/ (root)`。
 
-1. Open `Settings` → `Pages`.
-2. Set `Source` to `Deploy from a branch`, branch `main`, folder `/ (root)`.
-
-After that, every push to `main` republishes [https://xingws.github.io/kindle-time/](https://xingws.github.io/kindle-time/).
+之后每次 push 到 `main` 都会自动重新发布到 [https://xingws.github.io/kindle-time/](https://xingws.github.io/kindle-time/)。

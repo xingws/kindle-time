@@ -54,4 +54,4 @@ python3 -m http.server
 
 ## Conventions
 
-Commits are small and use mixed plain (`Update index.html`) and conventional (`feat:`, `fix:`, `build:`) subjects; README is in English.
+Commits are small and use mixed plain (`Update index.html`) and conventional (`feat:`, `fix:`, `build:`) subjects. `README.md` is the Chinese default; `README.en.md` is the English version, and the two link to each other at the top.

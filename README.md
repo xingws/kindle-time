@@ -17,12 +17,15 @@ This repo is a fork of [lecepin/kindle-time](https://github.com/lecepin/kindle-t
 | `fs` | Clock font size in rem. The date line uses `fs / 2.5` and the lunar date line uses `fs / 4`. | `7` |
 | `r` | Rotate the screen display, in degrees (e.g. `90` rotates it 90 degrees). | `0` |
 | `l` | Language of the weekday: `zh` for `星期X`, `en` for `SUN`...`SAT`. | `zh` |
+| `s` | Show seconds (`1` or `true`), rendered smaller after the minutes. | `0` |
 
 Defaults live in the `DEFAULTS` object at the top of `index.js`, so changing the default display only requires editing that one place. Parameters can be set individually or together, and each one overrides its default.
 
 For example: `https://xingws.github.io/kindle-time/?fs=10&r=90`:
 
 ![image](https://user-images.githubusercontent.com/11046969/212535887-d9fa8ec4-6795-455f-ae18-5f104dadf47c.png)
+
+Seconds are hidden by default because they force the e-ink screen to refresh every second, which looks flickery and drains the battery. Enable them only when needed, e.g. `https://xingws.github.io/kindle-time/?s=1`.
 
 
 ### Screen always on

@@ -40,6 +40,7 @@ The target is an old, non-updating WebKit engine on e-ink hardware — favor max
   - `fs` — clock font size in rem (default `7`); date = `fs/2.5`, lunar line = `fs/4`.
   - `r` — rotation in degrees (default `0`), applied as a CSS transform.
   - `l` — `en` for English weekday labels; otherwise Chinese (`星期X`).
+  - `s` — `1` / `true` appends seconds in a smaller `.sec` span; off by default because it forces a per-second e-ink refresh.
   - Example: `?fs=10&r=90`. Documented in `README.md`.
 - The `.app` element is absolutely positioned at 50%/50% and translated back with `translate3d(-50%,-50%,0)`, so the transform string in JS must keep both the rotation and the translate.
 

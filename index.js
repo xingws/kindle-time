@@ -47,6 +47,9 @@ function formatDate(date, fmt = "yyyy-MM-dd") {
       );
   return fmt;
 }
+function pad2(n) {
+  return n < 10 ? "0" + n : "" + n;
+}
 function render() {
   // 保证 中国时区显示时间。不设置在一些 kindle 会出现时区问题
   const time = new Date();
@@ -65,8 +68,11 @@ function render() {
       ? ["SUN", "MON", "TUES", "WED", "THUR", "FRI", "SAT"][date.getDay()]
       : "星期" + ["日", "一", "二", "三", "四", "五", "六"][date.getDay()]
   }`;
-  const minutes = `${date.getMinutes()}`;
-  const timeText = `${date.getHours()}:${minutes.length === 1 ? "0" + minutes : minutes}`;
+  const timeText = config.seconds
+    ? `${date.getHours()}:${pad2(date.getMinutes())}<span class="sec">:${pad2(
+        date.getSeconds()
+      )}</span>`
+    : `${date.getHours()}:${pad2(date.getMinutes())}`;
   const cnDateText = `${lunar.IMonthCn}${lunar.IDayCn} ${lunar.Animal}年`;
 
   if (domDate.innerHTML != dateText) domDate.innerHTML = dateText;
@@ -79,6 +85,7 @@ const DEFAULTS = {
   fs: 7, // 时钟字号（rem）
   r: 0, // 旋转角度
   l: "zh", // zh | en
+  s: 0, // 1 = 显示秒
 };
 
 const urlQuery = geturl(location.href);
@@ -86,6 +93,7 @@ const config = {
   fontSize: +(urlQuery.fs || DEFAULTS.fs),
   rotate: urlQuery.r || DEFAULTS.r,
   lang: urlQuery.l || DEFAULTS.l,
+  seconds: urlQuery.s == "1" || urlQuery.s == "true",
 };
 
 domTime.style.fontSize = config.fontSize + "rem";

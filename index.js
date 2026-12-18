@@ -61,7 +61,7 @@ function render() {
     date.getUTCDate()
   );
   const dateText = `${formatDate(date, "yyyy.M.d")} ${
-    urlQuery.l == "en"
+    config.lang == "en"
       ? ["SUN", "MON", "TUES", "WED", "THUR", "FRI", "SAT"][date.getDay()]
       : "星期" + ["日", "一", "二", "三", "四", "五", "六"][date.getDay()]
   }`;
@@ -74,11 +74,18 @@ function render() {
   if (domCnDate.innerHTML != cnDateText) domCnDate.innerHTML = cnDateText;
 }
 
+// 默认展示参数，可被 URL query 覆盖，如 ?fs=10&r=90&l=en
+const DEFAULTS = {
+  fs: 7, // 时钟字号（rem）
+  r: 0, // 旋转角度
+  l: "zh", // zh | en
+};
+
 const urlQuery = geturl(location.href);
 const config = {
-  fontSize: +(urlQuery.fs || 7),
-  rotate: urlQuery.r,
-  lang: urlQuery.l,
+  fontSize: +(urlQuery.fs || DEFAULTS.fs),
+  rotate: urlQuery.r || DEFAULTS.r,
+  lang: urlQuery.l || DEFAULTS.l,
 };
 
 domTime.style.fontSize = config.fontSize + "rem";
